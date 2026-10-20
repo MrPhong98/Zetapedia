@@ -204,7 +204,7 @@
             '<h1 aria-label="Zetapedia">' + 'Zetapedia'.split('').map(function (c, i) { return '<span style="--i:' + i + '" aria-hidden="true">' + c + '</span>'; }).join('') + '</h1>' +
             '<p class="tag">' + 'Read about ' + '<b id="word">' + words[0] + '</b></p>' +
             '<div class="hero-box sbox"><form class="hero-search" id="heroForm"><input id="heroQ" type="search" autocomplete="off" placeholder="' + 'What do you want to learn?' + '" aria-label="' + 'Search' + '">' +
-            '<button class="btn" type="submit" aria-label="Search"><span class="btn-t">Search</span><svg class="btn-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form><div class="suggest" id="heroSug" role="listbox"></div></div>' +
+            '<button class="btn" type="submit" aria-label="Search"><span class="btn-t">Search</span></button></form><div class="suggest" id="heroSug" role="listbox"></div></div>' +
             '<p class="count"><b id="heroNum">…</b> <span id="heroLabel">articles</span> to explore</p></div>' +
             '<div class="scroll-hint"></div></section>' +
             '<section class="explore"><div class="wrap"><div class="head"><h2>' + 'Explore' + '</h2><button class="btn ghost" id="shuffle">' + 'Shuffle' + '</button></div>' +
@@ -347,6 +347,8 @@
     /* ---------- Router ---------- */
     function route() {
         var h = location.hash || '#/';
+        /* navbar search is only shown inside articles / results, never on the home screen */
+        document.body.classList.toggle('is-home', h.indexOf('#/wiki/') !== 0 && h.indexOf('#/search/') !== 0);
         if (h.indexOf('#/wiki/') === 0) viewArticle(decodeURIComponent(h.slice(7)));
         else if (h.indexOf('#/search/') === 0) viewSearch(decodeURIComponent(h.slice(9)));
         else { viewHome(); window.scrollTo(0, 0); }
