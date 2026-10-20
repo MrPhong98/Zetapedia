@@ -71,6 +71,7 @@ h1,h2,h3{font-family:var(--wiki);font-weight:400}
 .btn.ghost:hover{border-color:var(--ink);opacity:1}
 .count{margin-top:22px;font-family:var(--wiki);font-size:18px;color:var(--muted)}
 .count b{font-weight:400;color:var(--ink);font-size:1.25em;font-variant-numeric:tabular-nums}
+.btn-i{display:none;width:18px;height:18px}
 .scroll-hint{position:absolute;bottom:22px;left:50%;width:1px;height:44px;background:linear-gradient(var(--muted),transparent);animation:drip 2s ease-in-out infinite}
 @keyframes drip{0%,100%{transform:scaleY(.3);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
 
@@ -100,7 +101,9 @@ section.explore{padding:72px 0 96px}
 /* Article */
 .progress{position:fixed;top:0;left:0;height:2px;background:var(--ink);width:0;z-index:80}
 .art{padding:48px 0 96px;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:56px;align-items:start}
-.back{display:inline-block;margin-bottom:28px;color:var(--muted);font-size:14px;text-decoration:none}
+.back{display:inline-flex;align-items:center;gap:8px;margin-bottom:28px;color:var(--muted);font-size:14px;line-height:1;text-decoration:none}
+.back svg{flex:none;transition:transform .25s var(--ease)}
+.back:hover svg{transform:translateX(-3px)}
 .back:hover{color:var(--ink)}
 .art h1{font-size:clamp(36px,6vw,58px);line-height:1.12;padding-bottom:.2em;border-bottom:1px solid var(--line)}
 .art .desc{color:var(--muted);margin:14px 0 28px;font-size:16px}
@@ -173,6 +176,13 @@ footer b{font-weight:400;font-variant-numeric:tabular-nums}
     .summary{font-size:16px}
     .facts.row{grid-template-columns:1fr 1fr}
     footer .wrap{flex-direction:column}
+}
+@media (max-width:480px){
+    .hero-search{gap:4px;padding:5px}
+    .hero-search input{padding:0 12px;text-overflow:ellipsis}
+    .hero-search .btn{width:44px;padding:0;display:grid;place-items:center;flex:none}
+    .btn-t{display:none}
+    .btn-i{display:block}
 }
 @media (max-height:520px) and (orientation:landscape){.scroll-hint{display:none}.hero-in{padding:20px}}
 @media (prefers-reduced-motion:reduce){
