@@ -76,11 +76,11 @@
     /* ---------- Navigation ---------- */
     function goSearch(q) { q = q.trim(); if (q) location.hash = '#/search/' + encodeURIComponent(q); }
     function openArticle(t) { location.hash = '#/wiki/' + encodeURIComponent(t); }
-    $('#randBtn').addEventListener('click', function () {
+    function randomArticle() {
         api({action: 'query', list: 'random', rnnamespace: 0, rnlimit: 1})
             .then(function (d) { openArticle(d.query.random[0].title); })
             .catch(function () { var l = offList(); openArticle(l[Math.floor(Math.random() * l.length)].title); });
-    });
+    }
 
     /* ---------- Article suggestions while typing ---------- */
     function suggest(input, box) {
@@ -156,6 +156,18 @@
         });
     }
     suggest($('#navQ'), $('#navSug'));
+
+    /* ---------- "Special Articles" menu ---------- */
+    var spBtn = $('#spBtn'), spMenu = $('#spMenu');
+    spMenu.innerHTML = T.SPECIAL.map(function (x) {
+        var href = x.article ? '#/wiki/' + encodeURIComponent(x.article) : '#/search/' + encodeURIComponent(x.search);
+        return '<a role="menuitem" href="' + attr(href) + '">' + esc(x.label) + '</a>';
+    }).join('');
+    function spOpen(on) { spMenu.classList.toggle('on', on); spBtn.setAttribute('aria-expanded', on); }
+    spBtn.addEventListener('click', function () { spOpen(!spMenu.classList.contains('on')); });
+    spMenu.addEventListener('click', function () { spOpen(false); });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.special')) spOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') spOpen(false); });
 
     /* ---------- Article cards ---------- */
     function cardsHTML(list) {
@@ -304,7 +316,7 @@
                     src: 'Source: <a href="' + attr(p.fullurl) + '" target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0). Read the full article with tables and references on the original page.' +
                         '<br><button class="btn ghost rand" id="rand2">Another random article</button>'
                 });
-                $('#rand2').onclick = function () { $('#randBtn').click(); };
+                $('#rand2').onclick = randomArticle;
                 var links = Array.from(document.querySelectorAll('.toc a')), heads = Array.from(document.querySelectorAll('.body h2'));
                 onScroll = function () {
                     var h = document.documentElement, max = h.scrollHeight - h.clientHeight;

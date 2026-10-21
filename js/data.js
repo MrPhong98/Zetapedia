@@ -1,3 +1,4 @@
+/* Static data: categories + built-in articles used when the Wikipedia API can't be reached */
 window.Tera = {
     CATS: [
         {id:'all',   label:'All',         q:'science OR mathematics OR history OR art'},
@@ -28,3 +29,12 @@ window.Tera = {
         ['space','Solar System','The Sun and the eight planets and other bodies that orbit it.']
     ]
 };
+
+/* "Special Articles" menu in the navbar: exact article title, or a search when unsure */
+window.Tera.SPECIAL = [
+    {label: 'DOGE',      article: 'Doge (meme)'},
+    {label: 'DOGECOIN',  article: 'Dogecoin'},
+    {label: 'TOM PEARL', search: 'Tom Pearl'},
+    {label: '67',        search: '67 meme'},
+    {label: '20/4',      search: '420 cannabis culture'}
+];
