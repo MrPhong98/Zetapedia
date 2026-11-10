@@ -69,7 +69,6 @@
         stats().then(function (s) {
             var label = s.builtin ? 'built-in articles' : 'articles', h = $('#heroNum');
             if (h) { countUp(h, s.n); $('#heroLabel').textContent = label; }
-            $('#footNum').textContent = fmt(s.n); $('#footLabel').textContent = label;
         });
     }
 
@@ -156,18 +155,6 @@
         });
     }
     suggest($('#navQ'), $('#navSug'));
-
-    /* ---------- "Special Articles" menu ---------- */
-    var spBtn = $('#spBtn'), spMenu = $('#spMenu');
-    spMenu.innerHTML = T.SPECIAL.map(function (x) {
-        var href = x.article ? '#/wiki/' + encodeURIComponent(x.article) : '#/search/' + encodeURIComponent(x.search);
-        return '<a role="menuitem" href="' + attr(href) + '">' + esc(x.label) + '</a>';
-    }).join('');
-    function spOpen(on) { spMenu.classList.toggle('on', on); spBtn.setAttribute('aria-expanded', on); }
-    spBtn.addEventListener('click', function () { spOpen(!spMenu.classList.contains('on')); });
-    spMenu.addEventListener('click', function () { spOpen(false); });
-    document.addEventListener('click', function (e) { if (!e.target.closest('.special')) spOpen(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') spOpen(false); });
 
     /* ---------- Article cards ---------- */
     function cardsHTML(list) {
