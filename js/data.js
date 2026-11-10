@@ -29,12 +29,3 @@ window.Tera = {
         ['space','Solar System','The Sun and the eight planets and other bodies that orbit it.']
     ]
 };
-
-/* "Special Articles" menu in the navbar: exact article title, or a search when unsure */
-window.Tera.SPECIAL = [
-    {label: 'DOGE',      article: 'Doge (meme)'},
-    {label: 'DOGECOIN',  article: 'Dogecoin'},
-    {label: 'TOM PEARL', search: 'Tom Pearl'},
-    {label: '67',        search: '67 meme'},
-    {label: '20/4',      search: '420 cannabis culture'}
-];
